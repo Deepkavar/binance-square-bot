@@ -1,54 +1,34 @@
-# Hosting on GitHub Actions + GitHub Pages
+# 1-Click Website Hosting on GitHub Pages + GitHub Actions (Free)
 
-This project is ready to run on **GitHub Actions** every **15 minutes** (`96` posts/day) with a static control dashboard hosted on **GitHub Pages** (`docs/index.html`).
-
----
-
-## Important Things to Know Before Pushing
-1. **Never put API keys in code or `.env` on GitHub.** Add them in **Settings → Secrets and variables → Actions**.
-2. **Public vs Private Repository Minutes:**
-   - **Private repos** on GitHub Free get **2,000 Linux minutes/month**. Running `96/day` (~2,880 runs/month) will use roughly ~2,000–2,800 minutes/month and can hit the limit before month-end.
-   - **Public repos** get free unlimited standard GitHub Actions minutes (still keep all keys strictly in **GitHub Secrets**!).
-3. **Binance Square `HTTP 451` (US Datacenter IP Block) Caveat:**
-   - Public market data automatically falls back to `https://data-api.binance.vision`, which works globally.
-   - However, posting to `https://www.binance.com/bapi/.../openApi/content/add` from a GitHub-hosted US Azure runner can return **`HTTP 451`**. If that happens in your Action logs, either:
-     - Add a non-US proxy URL as a Secret named **`BINANCE_PROXY_URL`** (e.g., `http://user:pass@proxy-host:port`), **OR**
-     - Connect a free non-US self-hosted runner (e.g., Oracle Cloud Mumbai/Singapore VM) and change `runs-on: ubuntu-latest` to `runs-on: self-hosted` in `.github/workflows/post_every_15m.yml`.
-4. **Cron Timing:** GitHub `*/15 * * * *` schedules run on a best-effort queue and may vary by a few minutes during peak load.
+Run the bot **only when you click a button** on your GitHub Pages website—using **0 idle minutes**, working from your phone or PC browser even when your laptop is off!
 
 ---
 
-## Step-by-Step Setup
-
-### 1. Push Code to GitHub
-Create a repository on GitHub (use branch `main`), then run in `C:\Users\Deep\.gemini\antigravity\scratch\binance-square-bot`:
+## Step 1 — Push Code to GitHub
+Create a repository on GitHub (for example `binance-square-bot` under `Deepkavar`), then push:
 ```powershell
-git init
-git add .
-git commit -m "Initial Binance Square 15m Spot Automation"
-git branch -M main
-git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
+cd C:\Users\Deep\.gemini\antigravity\scratch\binance-square-bot
+git remote add origin https://github.com/Deepkavar/binance-square-bot.git
 git push -u origin main
 ```
-*(Because `.gitignore` excludes `.env` and `data/settings.json`, your local keys will NOT be uploaded.)*
 
-### 2. Add Repository Secrets
+## Step 2 — Add Repository Secrets
 In GitHub → **Settings → Secrets and variables → Actions → New repository secret**:
 - **`BINANCE_SQUARE_OPENAPI_KEY`** *(Required)*: `27299baff5334b25b9c4aac893468546`
-- **`BINANCE_PROXY_URL`** *(Optional — needed only if GitHub's runner IP gets HTTP 451 from Binance Square)*
+- **`BINANCE_PROXY_URL`** *(Optional — only needed if GitHub's cloud IP gets `HTTP 451` from `binance.com`)*
 - Optional AI Keys: `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`
 
-### 3. Enable Workflow Commit Permissions
-In GitHub → **Settings → Actions → General → Workflow permissions**:
-- Select **Read and write permissions** → **Save** *(needed so the action updates `data/square_bot.db` and `docs/data.json`)*.
+## Step 3 — Enable Actions Write Permissions & GitHub Pages
+1. **Settings → Actions → General → Workflow permissions** → choose **Read and write permissions** → **Save**.
+2. **Settings → Pages** → Source: **Deploy from a branch** → Branch: **`main`**, Folder: **`/docs`** → **Save**.
+3. Open your live website at:
+   `https://deepkavar.github.io/binance-square-bot/`
 
-### 4. Enable GitHub Pages Dashboard (Optional UI)
-In GitHub → **Settings → Pages**:
-- **Source:** Deploy from a branch
-- **Branch:** `main` → Folder: **`/docs`** → **Save**
-- Your mobile/desktop dashboard will live at `https://<YOUR-USERNAME>.github.io/<YOUR-REPO>/`.
+## Step 4 — Connect Your Website Once (Phone or PC)
+1. Create a GitHub Personal Access Token (`https://github.com/settings/tokens/new`) with **`repo`** and **`workflow`** checked.
+2. Paste your repo (`Deepkavar/binance-square-bot`) and token into **GitHub Connection** on the website (saved only in your browser).
+3. Tap **⚡ Research & Post Live Now** (or **🧪 Research & Preview**)! The website triggers GitHub Actions, shows live progress (~25–35s), and displays the newly published post, 15m chart, and Binance Square link automatically.
 
-### 5. Test Immediately
-Go to **Actions → Binance Square 15m Spot Automation → Run workflow**:
-- Choose `action = dry-run` first to verify logs and dashboard update, then `action = run` (or let the `*/15 * * * *` cron run automatically).
-- Use `action = stop` / `start` / `add-idea` anytime from **Actions** or your **GitHub Pages** dashboard!
+> [!NOTE]
+> - **Free Minutes:** Because it only runs when you click (~25–35s per click), even a **Private** repo (`2,000` free mins/month) supports thousands of clicks/month for `$0`.
+> - **Binance Square IP Note:** Public market data automatically uses `data-api.binance.vision`, which works globally. If publishing to `binance.com` returns `HTTP 451` from GitHub's US runner IP, add a non-US proxy URL in `BINANCE_PROXY_URL` secret (or connect a non-US self-hosted runner).

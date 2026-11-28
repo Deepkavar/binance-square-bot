@@ -113,8 +113,13 @@ def export_pages_snapshot() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="GitHub Actions runner for Binance Square Spot Bot")
-    parser.add_argument("--action", default="run", choices=["run", "dry-run", "start", "stop", "add-idea"])
+    parser.add_argument(
+        "--action",
+        default="run",
+        choices=["run", "dry-run", "post-idea", "add-idea", "refresh", "start", "stop"],
+    )
     parser.add_argument("--coin", default="")
+    parser.add_argument("--force-type", default="auto", choices=["auto", "spot_signal", "market_insight"])
     parser.add_argument("--topic", default="")
     parser.add_argument("--mode", default="auto", choices=["auto", "spot_signal", "insight"])
     parser.add_argument("--priority", default="high", choices=["high", "normal"])
@@ -141,12 +146,17 @@ def main() -> int:
         export_pages_snapshot()
         return 0
 
-    if args.action == "add-idea":
+    if args.action == "refresh":
+        export_pages_snapshot()
+        return 0
+
+    created_idea_id = None
+    if args.action in ("add-idea", "post-idea"):
         topic = args.topic.strip()
         if not topic:
-            print("No --topic provided; skipping add-idea.")
+            print("No --topic provided; skipping idea.")
             return 1
-        idea_id = db.add_idea(
+        created_idea_id = db.add_idea(
             topic=topic,
             source="user",
             coin_symbol=args.coin,
@@ -154,9 +164,10 @@ def main() -> int:
             post_mode=args.mode,
             priority=args.priority,
         )
-        db.log_activity("INFO", "github_actions", f"Queued idea #{idea_id}: {topic[:80]}")
-        export_pages_snapshot()
-        return 0
+        db.log_activity("INFO", "github_actions", f"Queued idea #{created_idea_id}: {topic[:80]}")
+        if args.action == "add-idea":
+            export_pages_snapshot()
+            return 0
 
     is_dry_run = args.action == "dry-run"
     if args.action == "run" and not control.get("automation_running", True):
@@ -166,10 +177,13 @@ def main() -> int:
         return 0
 
     db.set_state("automation_running", "true" if control.get("automation_running", True) else "false")
+    forced = None if args.force_type == "auto" else args.force_type
     res = automation_engine.run_single_cycle(
+        force_type=forced,
         preferred_symbol=args.coin.strip() or None,
+        idea_id=created_idea_id,
         dry_run_override=is_dry_run,
-        trigger_source="github_actions",
+        trigger_source="github_actions_click",
     )
     export_pages_snapshot()
     print(json.dumps({"ok": res.get("ok"), "error": res.get("error"), "symbol": res.get("post", {}).get("symbol")}, indent=2))

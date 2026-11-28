@@ -3,31 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Binance Square Automation • GitHub Pages Dashboard</title>
+  <title>Binance Square 1-Click Spot Publisher</title>
   <style>
     :root { --bg:#0b0e11; --surface:#14181f; --s2:#1c222b; --border:#2b3139; --text:#eaecef; --muted:#848e9c; --gold:#f0b90b; --green:#0ecb81; --red:#f6465d; --blue:#38bdf8; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:1180px; margin:0 auto; padding:16px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:1160px; margin:0 auto; padding:16px 16px 40px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }
     .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
-    .val { font-size:26px; font-weight:800; margin:6px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-bottom:14px; }
+    .val { font-size:26px; font-weight:800; margin:4px 0; }
     .muted { color:var(--muted); font-size:12.5px; }
     .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; border:1px solid var(--border); background:var(--bg); }
     .badge.run { color:var(--green); border-color:var(--green); }
     .badge.stop { color:var(--red); border-color:var(--red); }
     .badge.coin { background:var(--gold); color:#0b0e11; border-color:var(--gold); }
-    .btn { border:0; border-radius:8px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:13px; }
+    .btn { border:0; border-radius:10px; padding:11px 16px; font-weight:800; cursor:pointer; font-size:13.5px; transition:opacity .15s; }
+    .btn:disabled { opacity:.55; cursor:not-allowed; }
     .btn-green { background:var(--green); color:#062116; }
     .btn-red { background:var(--red); color:#fff; }
     .btn-gold { background:var(--gold); color:#0b0e11; }
     .btn-out { background:var(--s2); color:var(--text); border:1px solid var(--border); }
-    input, select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px; margin:4px 0 8px; }
-    pre { white-space:pre-wrap; font-family:inherit; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:13px; }
-    img { width:100%; border-radius:8px; border:1px solid var(--border); }
-    .post { display:grid; grid-template-columns:1fr 240px; gap:12px; background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; }
+    input, select, textarea { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 10px; font-size:13px; font-family:inherit; }
+    label { display:block; font-size:11.5px; color:var(--muted); margin-bottom:4px; font-weight:600; }
+    pre { white-space:pre-wrap; font-family:inherit; background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:11px; font-size:13px; margin:8px 0; }
+    img { width:100%; border-radius:9px; border:1px solid var(--border); }
+    .post { display:grid; grid-template-columns:1fr 250px; gap:14px; background:var(--s2); border:1px solid var(--border); border-radius:12px; padding:13px; margin-bottom:12px; }
     @media(max-width:780px){ .post{ grid-template-columns:1fr; } }
+    .status-bar { padding:11px 14px; border-radius:10px; background:var(--s2); border:1px solid var(--gold); color:var(--gold); font-weight:700; font-size:13px; margin-top:10px; display:none; }
+    .status-bar.show { display:block; }
+    .status-bar.ok { border-color:var(--green); color:var(--green); }
+    .status-bar.err { border-color:var(--red); color:#ff8a99; }
     a { color:var(--gold); font-weight:700; text-decoration:none; }
   </style>
 </head>
@@ -35,114 +41,247 @@
   <div class="wrap">
     <div class="card top">
       <div>
-        <h2 style="margin:0 0 4px;">Binance Square 15m Bot (GitHub Actions)</h2>
-        <div class="muted" id="genTime">Loading snapshot...</div>
+        <h2 style="margin:0 0 4px;">Binance Square 1-Click Spot Publisher</h2>
+        <div class="muted" id="genTime">Loading latest posts...</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span id="statusBadge" class="badge">---</span>
+        <span class="badge run">ON-DEMAND CLICK MODE</span>
         <button class="btn btn-out" onclick="loadData()">↻ Refresh</button>
       </div>
     </div>
 
+    <!-- Primary 1-Click Publish Panel -->
+    <div class="card">
+      <div class="top" style="margin-bottom:10px;">
+        <h3 style="margin:0;">1-Click Research &amp; Post to Binance Square</h3>
+        <span class="muted">Researches 15m charts, TradingView, CMC &amp; Moneycontrol (~25–35s)</span>
+      </div>
+
+      <div class="grid" style="margin-bottom:10px;">
+        <div>
+          <label>Specific Coin (Optional — blank = best trending coin)</label>
+          <input id="coinInput" placeholder="e.g. SOL, SEI, BTC" />
+        </div>
+        <div>
+          <label>Post Type</label>
+          <select id="typeSelect">
+            <option value="auto">Auto (80% Spot Target / 20% Insight)</option>
+            <option value="spot_signal">Spot Buy/Sell Target + 15m Chart</option>
+            <option value="market_insight">Market Insight / News Brief</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="btnPostLive" class="btn btn-gold" onclick="runOneClick('run')">⚡ Research &amp; Post Live Now</button>
+        <button id="btnPreview" class="btn btn-out" onclick="runOneClick('dry-run')">🧪 Research &amp; Preview (Dry Run)</button>
+        <button id="btnPrices" class="btn btn-out" onclick="runOneClick('refresh')">📈 Update Live Target Prices</button>
+      </div>
+
+      <div id="liveProgress" class="status-bar"></div>
+    </div>
+
+    <!-- KPI Grid -->
     <div class="grid">
       <div class="card"><div class="muted">REMAINING TODAY (MAX 100)</div><div class="val" id="rem100">--</div><div class="muted" id="usedMeta">--</div></div>
-      <div class="card"><div class="muted">80/20 SPOT RATIO</div><div class="val" id="ratioVal">--</div><div class="muted" id="mixMeta">--</div></div>
-      <div class="card"><div class="muted">MEDIA UPLOADS TODAY</div><div class="val" id="uploadsVal">--</div><div class="muted">Out of 400 / day</div></div>
-      <div class="card"><div class="muted">LAST STATUS</div><div class="val" style="font-size:15px;" id="lastRunVal">--</div><div class="muted" id="lastErrVal"></div></div>
+      <div class="card"><div class="muted">80/20 SPOT MIX</div><div class="val" id="ratioVal">--</div><div class="muted" id="mixMeta">--</div></div>
+      <div class="card"><div class="muted">CHART UPLOADS TODAY</div><div class="val" id="uploadsVal">--</div><div class="muted">Out of 400 / day</div></div>
+      <div class="card"><div class="muted">LAST RUN</div><div class="val" style="font-size:15px;" id="lastRunVal">--</div><div class="muted" id="lastErrVal"></div></div>
     </div>
 
+    <!-- Custom Idea 1-Click Publish -->
     <div class="card">
-      <h3 style="margin-top:0;">Remote Control via GitHub Actions</h3>
-      <p class="muted">Enter your GitHub repo (<code>username/repo</code>) and a Personal Access Token (<code>workflow</code> scope) to Start, Stop, Post Now, or Queue Ideas right from your phone (stored only in your browser).</p>
-      <div class="grid" style="margin-bottom:6px;">
-        <input id="ghRepo" placeholder="username/binance-square-bot" />
-        <input id="ghToken" type="password" placeholder="ghp_... (GitHub PAT)" />
+      <h3 style="margin:0 0 8px;">Give Me an Idea &amp; Post</h3>
+      <div class="grid" style="margin-bottom:8px;">
+        <div>
+          <label>Coin Tag (Optional)</label>
+          <input id="ideaCoin" placeholder="e.g. SOL" />
+        </div>
+        <div>
+          <label>Mode</label>
+          <select id="ideaMode">
+            <option value="auto">Auto</option>
+            <option value="spot_signal">Spot Buy/Sell Setup</option>
+            <option value="insight">Market Insight</option>
+          </select>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="btn btn-green" onclick="dispatchAction('start')">▶ Start Automation</button>
-        <button class="btn btn-red" onclick="dispatchAction('stop')">■ Stop Automation</button>
-        <button class="btn btn-out" onclick="dispatchAction('dry-run')">🧪 Trigger Dry-Run</button>
-        <button class="btn btn-gold" onclick="dispatchAction('run')">⚡ Post 1 Live Now</button>
+      <label>Your Idea / Topic *</label>
+      <input id="ideaTopic" placeholder="e.g. Why $SOL 15m breakout looks strong for Spot accumulation today" style="margin-bottom:8px;" />
+      <label>Extra Notes (Optional)</label>
+      <textarea id="ideaNotes" rows="2" placeholder="Optional key points or angle..." style="margin-bottom:10px;"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="submitAndPostIdea('post-idea')">🚀 Research Idea &amp; Post Live</button>
+        <button class="btn btn-out" onclick="submitAndPostIdea('add-idea')">+ Save Idea for Later</button>
       </div>
-      <div class="grid">
-        <input id="ideaCoin" placeholder="Coin (e.g. SOL)" />
-        <input id="ideaTopic" placeholder="New post idea headline..." />
-        <select id="ideaMode"><option value="auto">Auto</option><option value="spot_signal">Spot Target</option><option value="insight">Insight</option></select>
-      </div>
-      <button class="btn btn-out" onclick="sendIdea()">+ Submit Idea to Queue</button>
-      <div id="ctrlMsg" class="muted" style="margin-top:8px;"></div>
     </div>
 
+    <!-- GitHub Connection Settings -->
     <div class="card">
-      <h3 style="margin-top:0;">Posted Content &amp; Previews</h3>
+      <h3 style="margin:0 0 6px;">GitHub Connection (Saved Only in Your Browser)</h3>
+      <p class="muted" style="margin-top:0;">Enter a GitHub Personal Access Token with <code>repo</code> + <code>workflow</code> permissions once so your phone/PC browser can trigger runs directly.</p>
+      <div class="grid" style="margin-bottom:0;">
+        <div>
+          <label>GitHub Repository (owner/repo)</label>
+          <input id="ghRepo" placeholder="Deepkavar/binance-square-bot" onchange="saveCreds()" />
+        </div>
+        <div>
+          <label>GitHub Token (ghp_...)</label>
+          <input id="ghToken" type="password" placeholder="ghp_..." onchange="saveCreds()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Posted Content Feed -->
+    <div class="card">
+      <h3 style="margin:0 0 10px;">Posted Content &amp; Previews</h3>
       <div id="postsList"></div>
     </div>
   </div>
 
   <script>
     const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
+
+    function detectDefaultRepo() {
+      const host = location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.split('.')[0];
+        const parts = location.pathname.split('/').filter(Boolean);
+        if (parts.length > 0) return `${owner}/${parts[0]}`;
+      }
+      return '';
+    }
+
+    document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || detectDefaultRepo();
     document.getElementById('ghToken').value = localStorage.getItem('gh_pat') || '';
 
-    async function loadData() {
-      const res = await fetch('./data.json?t=' + Date.now());
-      const d = await res.json();
-      document.getElementById('genTime').textContent = 'Last snapshot: ' + new Date(d.generated_at_utc).toLocaleString();
-      const sb = document.getElementById('statusBadge');
-      sb.textContent = d.running ? 'RUNNING (15m)' : 'STOPPED';
-      sb.className = 'badge ' + (d.running ? 'run' : 'stop');
+    function saveCreds() {
+      localStorage.setItem('gh_repo', document.getElementById('ghRepo').value.trim());
+      localStorage.setItem('gh_pat', document.getElementById('ghToken').value.trim());
+    }
 
-      const q = d.quota;
-      document.getElementById('rem100').textContent = `${q.remaining_out_of_100} / 100`;
-      document.getElementById('usedMeta').textContent = `${q.published_today} posted • ${q.remaining_out_of_target}/${q.daily_target_posts} schedule left`;
-      document.getElementById('ratioVal').textContent = `${q.spot_ratio_pct}%`;
-      document.getElementById('mixMeta').textContent = `${q.spot_signals_today} Spot • ${q.insights_today} Insights`;
-      document.getElementById('uploadsVal').textContent = `${q.uploads_today} / 400`;
+    function setBar(text, type = '') {
+      const el = document.getElementById('liveProgress');
+      el.textContent = text;
+      el.className = 'status-bar show' + (type ? ' ' + type : '');
+    }
+
+    async function loadData() {
+      const repo = document.getElementById('ghRepo').value.trim();
+      const pat = document.getElementById('ghToken').value.trim();
+      let d = null;
+
+      // Read straight from GitHub Contents API when PAT exists (zero GitHub Pages CDN cache lag)
+      if (repo && pat) {
+        try {
+          const rApi = await fetch(`https://api.github.com/repos/${repo}/contents/docs/data.json?t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github.raw' }
+          });
+          if (rApi.ok) d = await rApi.json();
+        } catch (_) {}
+      }
+      if (!d) {
+        const res = await fetch('./data.json?t=' + Date.now());
+        d = await res.json();
+      }
+
+      document.getElementById('genTime').textContent = 'Updated: ' + new Date(d.generated_at_utc).toLocaleString();
+      const q = d.quota || {};
+      document.getElementById('rem100').textContent = `${q.remaining_out_of_100 ?? '--'} / 100`;
+      document.getElementById('usedMeta').textContent = `${q.published_today ?? 0} posted live today • ${q.dry_runs_today ?? 0} previews`;
+      document.getElementById('ratioVal').textContent = `${q.spot_ratio_pct ?? 80}%`;
+      document.getElementById('mixMeta').textContent = `${q.spot_signals_today ?? 0} Spot • ${q.insights_today ?? 0} Insights`;
+      document.getElementById('uploadsVal').textContent = `${q.uploads_today ?? 0} / 400`;
       document.getElementById('lastRunVal').textContent = d.last_run_at ? new Date(d.last_run_at).toLocaleString() : 'No runs yet';
-      document.getElementById('lastErrVal').textContent = d.last_error || 'No errors';
+      document.getElementById('lastErrVal').textContent = d.last_error || 'Healthy';
 
       document.getElementById('postsList').innerHTML = (d.posts || []).map(p => `
         <div class="post">
           <div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
               <span class="badge coin">$${esc(p.symbol)}</span>
-              <span class="badge">${esc(p.status)}</span>
+              <span class="badge ${p.status === 'published' ? 'run' : (p.status === 'failed' ? 'stop' : '')}">${esc(p.status.toUpperCase())}</span>
               ${p.signal_status ? `<span class="badge run">${esc(p.signal_status)}</span>` : ''}
             </div>
             ${p.buy_low ? `<div class="muted" style="margin-bottom:6px;">Entry: $${p.buy_low}–$${p.buy_high} | T1: $${p.target_1} | T2: $${p.target_2} | T3: $${p.target_3} | SL: $${p.stop_loss}</div>` : ''}
+            ${p.live_market_price ? `<div class="muted" style="color:var(--green);font-weight:700;">Live: $${p.live_market_price} (${p.pnl_pct >= 0 ? '+' : ''}${p.pnl_pct}%)</div>` : ''}
             <pre>${esc(p.body_text)}</pre>
             ${p.square_post_url ? `<a href="${esc(p.square_post_url)}" target="_blank">View on Binance Square ↗</a>` : ''}
           </div>
-          <div>${p.chart_filename ? `<img src="./charts/${encodeURIComponent(p.chart_filename)}" alt="chart" />` : '<div class="muted">No chart</div>'}</div>
+          <div>${p.chart_filename ? `<img src="./charts/${encodeURIComponent(p.chart_filename)}?t=${Date.now()}" alt="chart" />` : '<div class="muted">No chart</div>'}</div>
         </div>
       `).join('') || '<div class="muted">No posts recorded yet.</div>';
     }
 
-    async function dispatchAction(action, extra = {}) {
+    async function dispatchAndWatch(inputs) {
+      saveCreds();
       const repo = document.getElementById('ghRepo').value.trim();
       const pat = document.getElementById('ghToken').value.trim();
-      if (!repo || !pat) return alert('Enter GitHub owner/repo and PAT first.');
-      localStorage.setItem('gh_repo', repo);
-      localStorage.setItem('gh_pat', pat);
-      const msgEl = document.getElementById('ctrlMsg');
-      msgEl.textContent = `Triggering "${action}" on GitHub Actions...`;
-      const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/post_every_15m.yml/dispatches`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json' },
-        body: JSON.stringify({ ref: 'main', inputs: { action, ...extra } })
-      });
-      msgEl.textContent = res.status === 204
-        ? `Dispatched "${action}"! Wait ~35 seconds then tap Refresh.`
-        : `GitHub API HTTP ${res.status}: ${(await res.text()).slice(0, 160)}`;
+      if (!repo || !pat) {
+        setBar('Enter your GitHub repo and PAT token in "GitHub Connection" below first.', 'err');
+        return;
+      }
+
+      const buttons = document.querySelectorAll('.btn');
+      buttons.forEach(b => b.disabled = true);
+      try {
+        const startedAt = Date.now() - 2000;
+        setBar('⏳ Dispatching job to GitHub Actions...');
+        const resp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/post_every_15m.yml/dispatches`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json' },
+          body: JSON.stringify({ ref: 'main', inputs })
+        });
+        if (resp.status !== 204) {
+          setBar(`Failed to trigger workflow (HTTP ${resp.status}): ${(await resp.text()).slice(0, 160)}`, 'err');
+          return;
+        }
+
+        // Poll latest workflow run until completed
+        for (let attempt = 0; attempt < 36; attempt++) {
+          await new Promise(r => setTimeout(r, 3500));
+          const rRuns = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/post_every_15m.yml/runs?event=workflow_dispatch&per_page=3`, {
+            headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json' }
+          });
+          if (!rRuns.ok) continue;
+          const runs = (await rRuns.json()).workflow_runs || [];
+          const run = runs.find(x => new Date(x.created_at).getTime() >= startedAt) || runs[0];
+          if (!run) continue;
+
+          if (run.status === 'completed') {
+            await loadData();
+            if (run.conclusion === 'success') {
+              setBar('✅ Completed! Dashboard updated with the latest post & 15m chart.', 'ok');
+            } else {
+              setBar(`⚠️ Workflow finished with "${run.conclusion}". Check Last Run / Logs or GitHub Actions tab.`, 'err');
+            }
+            return;
+          }
+          setBar(`🔎 ${run.status === 'in_progress' ? 'Researching live markets, generating 15m chart & posting...' : 'Waiting for GitHub runner...'} (${attempt * 3.5}s)`);
+        }
+        setBar('Still running in background — tap Refresh in a few seconds.', '');
+      } finally {
+        buttons.forEach(b => b.disabled = false);
+      }
     }
 
-    function sendIdea() {
+    function runOneClick(action) {
+      dispatchAndWatch({
+        action,
+        coin: document.getElementById('coinInput').value.trim(),
+        force_type: document.getElementById('typeSelect').value
+      });
+    }
+
+    function submitAndPostIdea(action) {
       const topic = document.getElementById('ideaTopic').value.trim();
-      if (!topic) return alert('Enter an idea topic.');
-      dispatchAction('add-idea', {
+      if (!topic) return setBar('Enter an idea topic first.', 'err');
+      dispatchAndWatch({
+        action,
         coin: document.getElementById('ideaCoin').value.trim(),
         topic,
-        mode: document.getElementById('ideaMode').value
+        mode: document.getElementById('ideaMode').value,
+        notes: document.getElementById('ideaNotes').value.trim()
       });
     }
 

@@ -1,9 +1,10 @@
-name: Binance Square 15m Spot Automation
+name: Binance Square On-Demand Research & Post
 
 on:
-  schedule:
-    # Runs every 15 minutes (96 runs/day, under Binance 100/day limit)
-    - cron: '*/15 * * * *'
+  # On-demand button click from GitHub Pages website or GitHub Actions UI (0 idle minutes!)
+  # To re-enable automatic 15m posting later, uncomment the schedule block below:
+  # schedule:
+  #   - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       action:
@@ -14,21 +15,32 @@ on:
         options:
           - run
           - dry-run
+          - post-idea
+          - add-idea
+          - refresh
           - start
           - stop
-          - add-idea
       coin:
-        description: Optional coin symbol (e.g. SOL, SEI, BTC)
+        description: Optional coin symbol (e.g. SOL, SEI, BTC; blank = auto trending coin)
         required: false
         default: ''
         type: string
+      force_type:
+        description: Post type
+        required: false
+        default: auto
+        type: choice
+        options:
+          - auto
+          - spot_signal
+          - market_insight
       topic:
-        description: Idea topic (used when action=add-idea)
+        description: Idea topic (used when action=post-idea or add-idea)
         required: false
         default: ''
         type: string
       mode:
-        description: Post mode for add-idea
+        description: Post mode for idea
         required: false
         default: auto
         type: choice
@@ -37,7 +49,7 @@ on:
           - spot_signal
           - insight
       priority:
-        description: Priority for add-idea
+        description: Priority for idea
         required: false
         default: high
         type: choice
@@ -45,7 +57,7 @@ on:
           - high
           - normal
       notes:
-        description: Optional notes for add-idea
+        description: Optional notes for idea
         required: false
         default: ''
         type: string
@@ -75,7 +87,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run Binance Square Automation Cycle
+      - name: Run Research, 15m Chart & Binance Square Publish
         env:
           BINANCE_SQUARE_OPENAPI_KEY: ${{ secrets.BINANCE_SQUARE_OPENAPI_KEY }}
           BINANCE_PROXY_URL: ${{ secrets.BINANCE_PROXY_URL }}
@@ -90,6 +102,7 @@ jobs:
           python run_once.py \
             --action "$ACTION" \
             --coin "${{ github.event.inputs.coin || '' }}" \
+            --force-type "${{ github.event.inputs.force_type || 'auto' }}" \
             --topic "${{ github.event.inputs.topic || '' }}" \
             --mode "${{ github.event.inputs.mode || 'auto' }}" \
             --priority "${{ github.event.inputs.priority || 'high' }}" \
@@ -102,7 +115,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/square_bot.db data/gh_control.json docs/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update automation state [skip ci]"
+            git commit -m "chore: update dashboard data [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}" || true
             git push
           fi

@@ -351,7 +351,7 @@ def compose_insight_post(
 
     ai_models_used = ["MultiSource-Research"]
     top_movers = ", ".join(
-        f"${m['symbol']} (${format_price(m['live_price'], m.get('tick_size'))}, {m['pct_24h']:+.1f}%)"
+        f"{m['symbol']} (${format_price(m['live_price'], m.get('tick_size'))}, {m['pct_24h']:+.1f}%)"
         for m in market_snapshot[:4]
     )
     headlines = "\n".join(f"- {n.get('topic') or n.get('title', '')}" for n in news_context[:4])
@@ -359,7 +359,7 @@ def compose_insight_post(
     prompt = f"""Write an engaging Binance Square post based on this topic/idea.
 STRICT RULES:
 1. SPOT market focus only — NEVER recommend futures, leverage, or options.
-2. Tag relevant coin(s) with $ symbol (must include ${coin}).
+2. Tag only the main coin with $ symbol (${coin}); max 3 $COIN tags total.
 3. Concise, creator-grade formatting (under 850 characters, max 3 hashtags), insightful, and actionable for Spot investors.
 
 Topic/Idea ({source}): {topic}

@@ -56,6 +56,15 @@ class CoreAutomationTests(unittest.TestCase):
         self.assertIn("No.1", capped)
         self.assertLessEqual(len([w for w in capped.split() if w.startswith("#")]), 3)
 
+        cashtagged = sq_client.validate_post_compliance(
+            "$BTC at $60200.50! Watch $ETH ($1680), $SOL ($70.1), $XRP ($0.94), $ADA ($0.50).",
+            "BTC",
+            spot_only=True,
+        )
+        self.assertIn("$60200.50", cashtagged)
+        self.assertIn("$1680", cashtagged)
+        self.assertLessEqual(len({m.upper() for m in __import__("re").findall(r"\$([A-Za-z][A-Za-z0-9]*)", cashtagged)}), 3)
+
     def test_15m_technicals_monotonic_levels_and_chart_generation(self):
         df = _make_sample_klines(80, 150.0)
         tech = market_research.compute_15m_technicals(df, tick_size=0.01)

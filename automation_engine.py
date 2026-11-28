@@ -59,6 +59,8 @@ def run_single_cycle(
     if not _run_lock.acquire(blocking=False):
         return {"ok": False, "error": "Another post generation cycle is currently running."}
 
+    active_post_type = force_type or "spot_signal"
+    active_symbol = (preferred_symbol or "UNKNOWN").upper().lstrip("$")
     try:
         settings = config.load_settings()
         stats = db.get_daily_stats()
@@ -84,6 +86,7 @@ def run_single_cycle(
                     break
 
         post_type = force_type or _decide_post_type(stats, settings)
+        active_post_type = post_type
         if chosen_idea and not force_type:
             if chosen_idea.get("post_mode") == "spot_signal":
                 post_type = "spot_signal"
@@ -131,6 +134,7 @@ def run_single_cycle(
                 raise RuntimeError("No valid Binance Spot USDT setups returned from market scanner.")
 
             top_setup = setups[0]
+            active_symbol = top_setup["symbol"]
             composed = ai_research.compose_spot_signal_post(top_setup, news_context, settings, idea_context=chosen_idea)
             levels = composed["levels"]
 
@@ -219,6 +223,7 @@ def run_single_cycle(
                 }
 
             coin_sym = (preferred_symbol or chosen_idea.get("coin_symbol") or "BTC").upper().lstrip("$")
+            active_symbol = coin_sym
             snapshot = market_research.scan_top_spot_setups(exclude_symbols=[], preferred_symbol=coin_sym, limit=5)
             composed = ai_research.compose_insight_post(chosen_idea, snapshot, news_context, settings)
 
@@ -291,8 +296,8 @@ def run_single_cycle(
         db.log_activity("ERROR", trigger_source, f"Cycle failed: {err_text}")
         try:
             db.record_post({
-                "post_type": force_type or "spot_signal",
-                "symbol": (preferred_symbol or "UNKNOWN").upper().lstrip("$"),
+                "post_type": active_post_type,
+                "symbol": active_symbol,
                 "pair": "",
                 "title": "Failed Post Attempt",
                 "body_text": f"Error: {err_text}",

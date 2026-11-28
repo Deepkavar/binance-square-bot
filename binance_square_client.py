@@ -37,6 +37,7 @@ ERROR_CODE_HELP = {
     "20020": "Post body must not be empty.",
     "220011": "Post body must not be empty.",
     "220094": "Too many hashtags — keep at most 3 hashtags per Binance Square post.",
+    "220095": "Too many $COIN cashtags — keep at most 3 $COIN tags per Binance Square post.",
     "30008": "Account or device posting restriction on Binance Square.",
     "2000001": "Account posting restriction on Binance Square.",
     "2000002": "Device posting restriction on Binance Square.",
@@ -64,8 +65,27 @@ def enforce_hashtag_limit(text: str, max_hashtags: int = 3) -> str:
     return re.sub(r"(?<!\w)#([A-Za-z][A-Za-z0-9_]*)", _cap_tag, normalized)
 
 
+def enforce_cashtag_limit(text: str, primary_symbol: str = "", max_cashtags: int = 3) -> str:
+    """Prevent Binance [220095] by limiting alphabetic $COIN cashtags while preserving $price numbers."""
+    allowed = []
+    if primary_symbol:
+        allowed.append(primary_symbol.strip().upper().lstrip("$"))
+
+    def _cap_cashtag(match: re.Match) -> str:
+        sym = match.group(1)
+        up = sym.upper()
+        if up in allowed:
+            return match.group(0)
+        if len(allowed) < max_cashtags:
+            allowed.append(up)
+            return match.group(0)
+        return sym
+
+    return re.sub(r"(?<![A-Za-z0-9$])\$([A-Za-z][A-Za-z0-9]{0,14})\b", _cap_cashtag, text)
+
+
 def validate_post_compliance(body_text: str, coin_symbol: str = "", spot_only: bool = True) -> str:
-    """Validate text against Spot-only rule, $COIN tag presence, hashtag limit, and length."""
+    """Validate text against Spot-only rule, $COIN tag presence, hashtag & cashtag limits, and length."""
     text = (body_text or "").strip()
     if not text:
         raise ValueError("Post body text cannot be empty.")
@@ -80,6 +100,7 @@ def validate_post_compliance(body_text: str, coin_symbol: str = "", spot_only: b
         if f"${clean_sym}" not in text.upper():
             text = f"${clean_sym}\n\n{text}"
 
+    text = enforce_cashtag_limit(text, coin_symbol, max_cashtags=3)
     text = enforce_hashtag_limit(text, max_hashtags=3)
 
     # Ensure length fits well within Binance Square short post bounds

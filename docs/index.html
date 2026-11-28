@@ -355,7 +355,8 @@
             if (run.conclusion === 'success') {
               setBar('✅ Completed! Dashboard updated with the latest post & 15m chart.', 'ok');
             } else {
-              setBar(`⚠️ Workflow finished with "${run.conclusion}". Check Last Run / Logs or GitHub Actions tab.`, 'err');
+              const errDetail = (cachedData && cachedData.last_error) ? ` — ${cachedData.last_error}` : '';
+              setBar(`⚠️ Workflow finished with "${run.conclusion}"${errDetail}`, 'err');
             }
             return;
           }

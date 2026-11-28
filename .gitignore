@@ -1,0 +1,12 @@
+# Secrets & Local Runtime Files (Never commit!)
+.env
+data/settings.json
+data/.secret_key
+data/charts/
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+release-keystore.jks
+

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login • Binance Square Automation</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;">
+  <div class="panel" style="max-width:400px;width:100%;margin:0;">
+    <div class="brand" style="margin-bottom:16px;">
+      <div class="brand-logo">◆</div>
+      <div>
+        <h1 style="margin:0;font-size:18px;">Binance Square Hub</h1>
+        <div class="muted" style="font-size:12px;">Enter dashboard password to continue</div>
+      </div>
+    </div>
+    {% if error %}
+      <div class="toast err" style="margin-bottom:12px;">{{ error }}</div>
+    {% endif %}
+    <form method="POST" action="/login" class="stack-form">
+      <div class="field">
+        <label>Dashboard Password</label>
+        <input type="password" name="password" required autofocus placeholder="Enter password" />
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;">Unlock Dashboard</button>
+    </form>
+  </div>
+</body>
+</html>

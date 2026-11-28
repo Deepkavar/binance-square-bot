@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binance Square Automation • GitHub Pages Dashboard</title>
+  <style>
+    :root { --bg:#0b0e11; --surface:#14181f; --s2:#1c222b; --border:#2b3139; --text:#eaecef; --muted:#848e9c; --gold:#f0b90b; --green:#0ecb81; --red:#f6465d; --blue:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1180px; margin:0 auto; padding:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+    .val { font-size:26px; font-weight:800; margin:6px 0; }
+    .muted { color:var(--muted); font-size:12.5px; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; border:1px solid var(--border); background:var(--bg); }
+    .badge.run { color:var(--green); border-color:var(--green); }
+    .badge.stop { color:var(--red); border-color:var(--red); }
+    .badge.coin { background:var(--gold); color:#0b0e11; border-color:var(--gold); }
+    .btn { border:0; border-radius:8px; padding:8px 13px; font-weight:700; cursor:pointer; font-size:13px; }
+    .btn-green { background:var(--green); color:#062116; }
+    .btn-red { background:var(--red); color:#fff; }
+    .btn-gold { background:var(--gold); color:#0b0e11; }
+    .btn-out { background:var(--s2); color:var(--text); border:1px solid var(--border); }
+    input, select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px; margin:4px 0 8px; }
+    pre { white-space:pre-wrap; font-family:inherit; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:13px; }
+    img { width:100%; border-radius:8px; border:1px solid var(--border); }
+    .post { display:grid; grid-template-columns:1fr 240px; gap:12px; background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; }
+    @media(max-width:780px){ .post{ grid-template-columns:1fr; } }
+    a { color:var(--gold); font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card top">
+      <div>
+        <h2 style="margin:0 0 4px;">Binance Square 15m Bot (GitHub Actions)</h2>
+        <div class="muted" id="genTime">Loading snapshot...</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="statusBadge" class="badge">---</span>
+        <button class="btn btn-out" onclick="loadData()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="muted">REMAINING TODAY (MAX 100)</div><div class="val" id="rem100">--</div><div class="muted" id="usedMeta">--</div></div>
+      <div class="card"><div class="muted">80/20 SPOT RATIO</div><div class="val" id="ratioVal">--</div><div class="muted" id="mixMeta">--</div></div>
+      <div class="card"><div class="muted">MEDIA UPLOADS TODAY</div><div class="val" id="uploadsVal">--</div><div class="muted">Out of 400 / day</div></div>
+      <div class="card"><div class="muted">LAST STATUS</div><div class="val" style="font-size:15px;" id="lastRunVal">--</div><div class="muted" id="lastErrVal"></div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Remote Control via GitHub Actions</h3>
+      <p class="muted">Enter your GitHub repo (<code>username/repo</code>) and a Personal Access Token (<code>workflow</code> scope) to Start, Stop, Post Now, or Queue Ideas right from your phone (stored only in your browser).</p>
+      <div class="grid" style="margin-bottom:6px;">
+        <input id="ghRepo" placeholder="username/binance-square-bot" />
+        <input id="ghToken" type="password" placeholder="ghp_... (GitHub PAT)" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn btn-green" onclick="dispatchAction('start')">▶ Start Automation</button>
+        <button class="btn btn-red" onclick="dispatchAction('stop')">■ Stop Automation</button>
+        <button class="btn btn-out" onclick="dispatchAction('dry-run')">🧪 Trigger Dry-Run</button>
+        <button class="btn btn-gold" onclick="dispatchAction('run')">⚡ Post 1 Live Now</button>
+      </div>
+      <div class="grid">
+        <input id="ideaCoin" placeholder="Coin (e.g. SOL)" />
+        <input id="ideaTopic" placeholder="New post idea headline..." />
+        <select id="ideaMode"><option value="auto">Auto</option><option value="spot_signal">Spot Target</option><option value="insight">Insight</option></select>
+      </div>
+      <button class="btn btn-out" onclick="sendIdea()">+ Submit Idea to Queue</button>
+      <div id="ctrlMsg" class="muted" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Posted Content &amp; Previews</h3>
+      <div id="postsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
+    document.getElementById('ghToken').value = localStorage.getItem('gh_pat') || '';
+
+    async function loadData() {
+      const res = await fetch('./data.json?t=' + Date.now());
+      const d = await res.json();
+      document.getElementById('genTime').textContent = 'Last snapshot: ' + new Date(d.generated_at_utc).toLocaleString();
+      const sb = document.getElementById('statusBadge');
+      sb.textContent = d.running ? 'RUNNING (15m)' : 'STOPPED';
+      sb.className = 'badge ' + (d.running ? 'run' : 'stop');
+
+      const q = d.quota;
+      document.getElementById('rem100').textContent = `${q.remaining_out_of_100} / 100`;
+      document.getElementById('usedMeta').textContent = `${q.published_today} posted • ${q.remaining_out_of_target}/${q.daily_target_posts} schedule left`;
+      document.getElementById('ratioVal').textContent = `${q.spot_ratio_pct}%`;
+      document.getElementById('mixMeta').textContent = `${q.spot_signals_today} Spot • ${q.insights_today} Insights`;
+      document.getElementById('uploadsVal').textContent = `${q.uploads_today} / 400`;
+      document.getElementById('lastRunVal').textContent = d.last_run_at ? new Date(d.last_run_at).toLocaleString() : 'No runs yet';
+      document.getElementById('lastErrVal').textContent = d.last_error || 'No errors';
+
+      document.getElementById('postsList').innerHTML = (d.posts || []).map(p => `
+        <div class="post">
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="badge coin">$${esc(p.symbol)}</span>
+              <span class="badge">${esc(p.status)}</span>
+              ${p.signal_status ? `<span class="badge run">${esc(p.signal_status)}</span>` : ''}
+            </div>
+            ${p.buy_low ? `<div class="muted" style="margin-bottom:6px;">Entry: $${p.buy_low}–$${p.buy_high} | T1: $${p.target_1} | T2: $${p.target_2} | T3: $${p.target_3} | SL: $${p.stop_loss}</div>` : ''}
+            <pre>${esc(p.body_text)}</pre>
+            ${p.square_post_url ? `<a href="${esc(p.square_post_url)}" target="_blank">View on Binance Square ↗</a>` : ''}
+          </div>
+          <div>${p.chart_filename ? `<img src="./charts/${encodeURIComponent(p.chart_filename)}" alt="chart" />` : '<div class="muted">No chart</div>'}</div>
+        </div>
+      `).join('') || '<div class="muted">No posts recorded yet.</div>';
+    }
+
+    async function dispatchAction(action, extra = {}) {
+      const repo = document.getElementById('ghRepo').value.trim();
+      const pat = document.getElementById('ghToken').value.trim();
+      if (!repo || !pat) return alert('Enter GitHub owner/repo and PAT first.');
+      localStorage.setItem('gh_repo', repo);
+      localStorage.setItem('gh_pat', pat);
+      const msgEl = document.getElementById('ctrlMsg');
+      msgEl.textContent = `Triggering "${action}" on GitHub Actions...`;
+      const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/post_every_15m.yml/dispatches`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json' },
+        body: JSON.stringify({ ref: 'main', inputs: { action, ...extra } })
+      });
+      msgEl.textContent = res.status === 204
+        ? `Dispatched "${action}"! Wait ~35 seconds then tap Refresh.`
+        : `GitHub API HTTP ${res.status}: ${(await res.text()).slice(0, 160)}`;
+    }
+
+    function sendIdea() {
+      const topic = document.getElementById('ideaTopic').value.trim();
+      if (!topic) return alert('Enter an idea topic.');
+      dispatchAction('add-idea', {
+        coin: document.getElementById('ideaCoin').value.trim(),
+        topic,
+        mode: document.getElementById('ideaMode').value
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

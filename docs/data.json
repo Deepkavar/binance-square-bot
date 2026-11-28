@@ -1,0 +1,565 @@
+{
+  "generated_at_utc": "2026-11-28T09:54:38.659927+00:00",
+  "running": true,
+  "last_run_at": "2026-11-28T09:54:38.553179+00:00",
+  "last_error": "",
+  "quota": {
+    "published_today": 1,
+    "daily_target_posts": 100,
+    "daily_hard_limit": 100,
+    "remaining_out_of_100": 99,
+    "remaining_out_of_target": 99,
+    "uploads_today": 1,
+    "spot_signals_today": 1,
+    "insights_today": 0,
+    "spot_ratio_pct": 100.0,
+    "dry_runs_today": 1,
+    "failed_today": 0
+  },
+  "posts": [
+    {
+      "id": 14,
+      "created_at": "2026-11-28T09:54:38.546666+00:00",
+      "date_utc": "2026-11-28",
+      "post_type": "spot_signal",
+      "symbol": "ACE",
+      "pair": "ACEUSDT",
+      "current_price": 0.0851,
+      "buy_low": 0.0823,
+      "buy_high": 0.0855,
+      "target_1": 0.09,
+      "target_2": 0.1017,
+      "target_3": 0.1029,
+      "stop_loss": 0.0792,
+      "title": "$ACE Spot 15m Setup",
+      "body_text": "\ud83d\udea8 $ACE / USDT \u2014 15m SPOT TRADE SETUP \ud83d\udcca\n\nCoin: $ACE (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.0851 (+17.06% 24h)\nSetup: Bullish Momentum | RSI(14): 58.25 | TV 15m: Strong Buy\n\n\ud83d\udfe2 Buy Range: $0.0823 \u2013 $0.0855\n\n\ud83c\udfaf Target 1: $0.0900\n\ud83c\udfaf Target 2: $0.1017\n\ud83c\udfaf Target 3: $0.1029\n\n\ud83d\uded1 Stop-Loss: $0.0792\n\n\ud83d\udca1 Plan: Use Spot Limit / OCO orders. Never chase green candles; enter strictly inside the Buy Range.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#ACE #BinanceSpot #Crypto",
+      "chart_filename": "ace_15m_20261128_095438.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.0815 | RSI14=58.25 | TV 15m=Strong Buy | Vol=0.85x",
+      "idea_id": null,
+      "live_market_price": 0.0851,
+      "signal_status": "In Buy Zone",
+      "pnl_pct": 1.43
+    },
+    {
+      "id": 13,
+      "created_at": "2026-11-28T09:39:42.717277+00:00",
+      "date_utc": "2026-11-28",
+      "post_type": "spot_signal",
+      "symbol": "GUN",
+      "pair": "GUNUSDT",
+      "current_price": 0.00145,
+      "buy_low": 0.001433,
+      "buy_high": 0.001456,
+      "target_1": 0.00153,
+      "target_2": 0.001596,
+      "target_3": 0.001674,
+      "stop_loss": 0.001379,
+      "title": "$GUN Spot 15m Setup",
+      "body_text": "\ud83d\udea8 $GUN / USDT \u2014 15m SPOT TRADE SETUP \ud83d\udcca\n\nCoin: $GUN (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.001450 (+7.21% 24h)\nSetup: Bullish Momentum | RSI(14): 52.39 | TV 15m: Strong Buy\n\n\ud83d\udfe2 Buy Range: $0.001433 \u2013 $0.001456\n\n\ud83c\udfaf Target 1: $0.001530\n\ud83c\udfaf Target 2: $0.001596\n\ud83c\udfaf Target 3: $0.001674\n\n\ud83d\uded1 Stop-Loss: $0.001379\n\n\ud83d\udcf0 Catalyst: $GUN 15m TradingView Strong Buy rating (Score 0.512, RSI 61.35)\n\ud83d\udca1 Plan: Book partial profits at Target 1 & Target 2 and protect capital with strict Spot Stop-Loss.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#GUN #BinanceSpot #Crypto",
+      "chart_filename": "gun_15m_20261128_093936.png",
+      "uploaded_image_url": "https://public.bnbstatic.com/image/pgc/20261128/1ed8e0f11add45fdb4dd81626d57d9cd.png",
+      "square_post_id": "393083211334153",
+      "square_post_url": "https://app.binance.com/uni-qr/cpos/393083211334153?r=W3E8C70L&l=en",
+      "status": "published",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.001442 | RSI14=52.39 | TV 15m=Strong Buy | Vol=2.46x",
+      "idea_id": null,
+      "live_market_price": 0.001469,
+      "signal_status": "Running",
+      "pnl_pct": 1.7
+    },
+    {
+      "id": 12,
+      "created_at": "2026-11-26T16:02:28.793775+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "XRP",
+      "pair": "XRPUSDT",
+      "current_price": 0.9499,
+      "buy_low": 0.9463,
+      "buy_high": 0.9507,
+      "target_1": 0.9725,
+      "target_2": 0.991,
+      "target_3": 1.0131,
+      "stop_loss": 0.9301,
+      "title": "$XRP Spot 15m Setup",
+      "body_text": "\ud83d\udea8 $XRP / USDT \u2014 15m SPOT TRADE SETUP \ud83d\udcca\n\nCoin: $XRP (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.9499 (+5.19% 24h)\nSetup: Bullish Momentum | RSI(14): 50.17 | TV 15m: Buy\n\n\ud83d\udfe2 Buy Range: $0.9463 \u2013 $0.9507\n\n\ud83c\udfaf Target 1: $0.9725\n\ud83c\udfaf Target 2: $0.9910\n\ud83c\udfaf Target 3: $1.0131\n\n\ud83d\uded1 Stop-Loss: $0.9301\n\n\ud83d\udcf0 Catalyst: XRP Price Could Fall Much Lower Before Its Biggest Recovery in Months\n\ud83d\udca1 Plan: Book partial profits at Target 1 & Target 2 and protect capital with strict Spot Stop-Loss.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#XRP #BinanceSpot #Crypto",
+      "chart_filename": "xrp_15m_20261126_160219.png",
+      "uploaded_image_url": "https://public.bnbstatic.com/image/pgc/20261126/1dd8cb63da854006b6515c4630a3b992.png",
+      "square_post_id": "392469498415584",
+      "square_post_url": "https://app.binance.com/uni-qr/cpos/392469498415584?r=W3E8C70L&l=en",
+      "status": "published",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.9493 | RSI14=50.17 | TV 15m=Buy | Vol=0.71x",
+      "idea_id": null,
+      "live_market_price": 0.9409,
+      "signal_status": "Below Entry",
+      "pnl_pct": -0.8
+    },
+    {
+      "id": 11,
+      "created_at": "2026-11-26T15:46:50.394640+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "POL",
+      "pair": "POLUSDT",
+      "current_price": 0.07658,
+      "buy_low": 0.07631,
+      "buy_high": 0.07664,
+      "target_1": 0.07802,
+      "target_2": 0.0792,
+      "target_3": 0.08063,
+      "stop_loss": 0.07529,
+      "title": "$POL Spot 15m Setup",
+      "body_text": "\ud83d\udcc8 $POL / USDT Spot Signal (15m Chart Structure) \ud83c\udfaf\n\nCoin: $POL (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.07658 (+4.32% 24h)\nSetup: Bullish Momentum | RSI(14): 51.78 | TV 15m: Buy\n\n\ud83d\udfe2 Buy Range: $0.07631 \u2013 $0.07664\n\n\ud83c\udfaf Target 1: $0.07802\n\ud83c\udfaf Target 2: $0.07920\n\ud83c\udfaf Target 3: $0.08063\n\n\ud83d\uded1 Stop-Loss: $0.07529\n\n\ud83d\udca1 Plan: Use Spot Limit / OCO orders. Never chase green candles; enter strictly inside the Buy Range.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#POL #BinanceSpot #Crypto",
+      "chart_filename": "pol_15m_20261126_154650.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.07653 | RSI14=51.78 | TV 15m=Buy | Vol=1.88x",
+      "idea_id": null,
+      "live_market_price": 0.07623,
+      "signal_status": "Below Entry",
+      "pnl_pct": -0.32
+    },
+    {
+      "id": 10,
+      "created_at": "2026-11-26T15:46:43.825002+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "WIF",
+      "pair": "WIFUSDT",
+      "current_price": 0.1342,
+      "buy_low": 0.1332,
+      "buy_high": 0.1344,
+      "target_1": 0.1391,
+      "target_2": 0.1431,
+      "target_3": 0.148,
+      "stop_loss": 0.1298,
+      "title": "$WIF Spot 15m Setup",
+      "body_text": "\u26a1 $WIF Spot Watchlist \u2014 Clean 15m Accumulation Zone \ud83d\udd0d\n\nCoin: $WIF (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.1342 (+15.00% 24h)\nSetup: Bullish Momentum | RSI(14): 58.17 | TV 15m: Neutral\n\n\ud83d\udfe2 Buy Range: $0.1332 \u2013 $0.1344\n\n\ud83c\udfaf Target 1: $0.1391\n\ud83c\udfaf Target 2: $0.1431\n\ud83c\udfaf Target 3: $0.1480\n\n\ud83d\uded1 Stop-Loss: $0.1298\n\n\ud83d\udca1 Plan: Use Spot Limit / OCO orders. Never chase green candles; enter strictly inside the Buy Range.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#WIF #BinanceSpot #Crypto",
+      "chart_filename": "wif_15m_20261126_154643.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.1335 | RSI14=58.17 | TV 15m=Neutral | Vol=0.81x",
+      "idea_id": null,
+      "live_market_price": 0.1407,
+      "signal_status": "TP1 Hit",
+      "pnl_pct": 5.16
+    },
+    {
+      "id": 9,
+      "created_at": "2026-11-26T15:46:37.619836+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "2Z",
+      "pair": "2ZUSDT",
+      "current_price": 0.01797,
+      "buy_low": 0.01766,
+      "buy_high": 0.01805,
+      "target_1": 0.01898,
+      "target_2": 0.01985,
+      "target_3": 0.02089,
+      "stop_loss": 0.01698,
+      "title": "$2Z Spot 15m Setup",
+      "body_text": "\u26a1 $2Z Spot Watchlist \u2014 Clean 15m Accumulation Zone \ud83d\udd0d\n\nCoin: $2Z (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.01797 (+14.24% 24h)\nSetup: Bullish Momentum | RSI(14): 56.37 | TV 15m: Buy\n\n\ud83d\udfe2 Buy Range: $0.01766 \u2013 $0.01805\n\n\ud83c\udfaf Target 1: $0.01898\n\ud83c\udfaf Target 2: $0.01985\n\ud83c\udfaf Target 3: $0.02089\n\n\ud83d\uded1 Stop-Loss: $0.01698\n\n\ud83d\udca1 Plan: Scale out gradually at TP1 & TP2, then trail SL to entry. Spot holding only \u2014 patience pays!\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#2Z #BinanceSpot #Crypto",
+      "chart_filename": "2z_15m_20261126_154637.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.01772 | RSI14=56.37 | TV 15m=Buy | Vol=1.03x",
+      "idea_id": null,
+      "live_market_price": 0.01664,
+      "signal_status": "SL Hit",
+      "pnl_pct": -6.8
+    },
+    {
+      "id": 8,
+      "created_at": "2026-11-26T15:40:19.683796+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "SEI",
+      "pair": "SEIUSDT",
+      "current_price": 0.03805,
+      "buy_low": 0.03723,
+      "buy_high": 0.03818,
+      "target_1": 0.04016,
+      "target_2": 0.04205,
+      "target_3": 0.04432,
+      "stop_loss": 0.03582,
+      "title": "$SEI Spot 15m Setup",
+      "body_text": "\ud83d\udea8 $SEI / USDT \u2014 15m SPOT TRADE SETUP \ud83d\udcca\n\nCoin: $SEI (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $0.03805 (+20.93% 24h)\nSetup: Bullish Momentum | RSI(14): 64.42 | TV 15m: Strong Buy\n\n\ud83d\udfe2 Buy Range: $0.03723 \u2013 $0.03818\n\n\ud83c\udfaf Target 1: $0.04016\n\ud83c\udfaf Target 2: $0.04205\n\ud83c\udfaf Target 3: $0.04432\n\n\ud83d\uded1 Stop-Loss: $0.03582\n\n\ud83d\udcf0 Catalyst: $SEI 15m TradingView Strong Buy rating (Score 0.467, RSI 64.0)\n\ud83d\udca1 Plan: Scale out gradually at TP1 & TP2, then trail SL to entry. Spot holding only \u2014 patience pays!\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#SEI #BinanceSpot #Crypto",
+      "chart_filename": "sei_15m_20261126_154011.png",
+      "uploaded_image_url": "https://public.bnbstatic.com/image/pgc/20261126/4486a4b05ed44dab9c9f47986f39fa5e.png",
+      "square_post_id": "392464054387796",
+      "square_post_url": "https://app.binance.com/uni-qr/cpos/392464054387796?r=W3E8C70L&l=en",
+      "status": "published",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.03696 | RSI14=64.42 | TV 15m=Strong Buy | Vol=0.84x",
+      "idea_id": null,
+      "live_market_price": 0.03777,
+      "signal_status": "In Buy Zone",
+      "pnl_pct": 0.17
+    },
+    {
+      "id": 7,
+      "created_at": "2026-11-26T15:30:05.800242+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "ETH",
+      "pair": "ETHUSDT",
+      "current_price": 1684.2,
+      "buy_low": 1681.4,
+      "buy_high": 1685.64,
+      "target_1": 1712.45,
+      "target_2": 1734.7,
+      "target_3": 1761.4,
+      "stop_loss": 1661.27,
+      "title": "$ETH Spot 15m Setup",
+      "body_text": "\u26a1 $ETH Spot Watchlist \u2014 Clean 15m Accumulation Zone \ud83d\udd0d\n\nCoin: $ETH (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $1684.20 (+3.18% 24h)\nSetup: Support Reversal | RSI(14): 33.95 | TV 15m: Neutral\n\n\ud83d\udfe2 Buy Range: $1681.40 \u2013 $1685.64\n\n\ud83c\udfaf Target 1: $1712.45\n\ud83c\udfaf Target 2: $1734.70\n\ud83c\udfaf Target 3: $1761.40\n\n\ud83d\uded1 Stop-Loss: $1661.27\n\n\ud83d\udcf0 Catalyst: $ETH (Ethereum) trending #2 on CoinMarketCap (+2.97% 24h)\n\ud83d\udca1 Plan: Use Spot Limit / OCO orders. Never chase green candles; enter strictly inside the Buy Range.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#ETH #BinanceSpot #CryptoSignals #Altcoins #SpotTrading",
+      "chart_filename": "eth_15m_20261126_153005.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Support Reversal on Binance Spot | EMA20=1697.88 | RSI14=33.95 | TV 15m=Neutral | Vol=2.61x",
+      "idea_id": null,
+      "live_market_price": 1651.57,
+      "signal_status": "SL Hit",
+      "pnl_pct": -1.9
+    },
+    {
+      "id": 6,
+      "created_at": "2026-11-26T15:22:10.697609+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "market_insight",
+      "symbol": "BTC",
+      "pair": "BTCUSDT",
+      "current_price": 60266.0,
+      "buy_low": null,
+      "buy_high": null,
+      "target_1": null,
+      "target_2": null,
+      "target_3": null,
+      "stop_loss": null,
+      "title": "$BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)",
+      "body_text": "\ud83e\udde0 Crypto Market Pulse \u2014 $BTC Spotlight\n\n\ud83d\udccc $BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)\n\n\ud83d\udcca $BTC Spot Price: $60266.00 (+3.88% 24h | 15m RSI: 33.05)\n\n\ud83d\udd0e Key Takeaway: CoinMarketCap trending search surge for Bitcoin ($BTC). Analyze 15m Spot structure & community momentum.\n\n\ud83d\udc40 Liquid Spot Radar: $BTC ($60266.00, +3.9%), $ETH ($1682.22, +2.8%), $XRP ($0.9410, +4.9%), $SOL ($70.40, +5.0%)\n\n\ud83d\udca1 Strategy: Stick to Spot accumulation near strong 15m support levels & manage risk patiently. DYOR!\n\n#BTC #BinanceSquare #CryptoNews #SpotMarket",
+      "chart_filename": "btc_15m_20261126_152210.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "MultiSource-Research"
+      ],
+      "research_summary": "Market Insight synthesized from coinmarketcap: $BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)",
+      "idea_id": 1,
+      "live_market_price": 59563.26,
+      "signal_status": "",
+      "pnl_pct": null
+    },
+    {
+      "id": 5,
+      "created_at": "2026-11-26T15:22:03.329925+00:00",
+      "date_utc": "2026-11-26",
+      "post_type": "spot_signal",
+      "symbol": "BTC",
+      "pair": "BTCUSDT",
+      "current_price": 60261.71,
+      "buy_low": 60184.03,
+      "buy_high": 60305.1,
+      "target_1": 61027.97,
+      "target_2": 61638.25,
+      "target_3": 62377.91,
+      "stop_loss": 59675.34,
+      "title": "$BTC Spot 15m Setup",
+      "body_text": "\ud83d\udea8 $BTC / USDT \u2014 15m SPOT TRADE SETUP \ud83d\udcca\n\nCoin: $BTC (SPOT ONLY | Pure Spot Accumulation)\nLive Price: $60261.71 (+3.88% 24h)\nSetup: Support Reversal | RSI(14): 32.84 | TV 15m: Neutral\n\n\ud83d\udfe2 Buy Range: $60184.03 \u2013 $60305.10\n\n\ud83c\udfaf Target 1: $61027.97\n\ud83c\udfaf Target 2: $61638.25\n\ud83c\udfaf Target 3: $62377.91\n\n\ud83d\uded1 Stop-Loss: $59675.34\n\n\ud83d\udcf0 Catalyst: $BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)\n\ud83d\udca1 Plan: Use Spot Limit / OCO orders. Never chase green candles; enter strictly inside the Buy Range.\n\u26a0\ufe0f Educational Spot analysis only (DYOR, NFA).\n\n#BTC #BinanceSpot #CryptoSignals #Altcoins #SpotTrading",
+      "chart_filename": "btc_15m_20261126_152202.png",
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "dry_run",
+      "error_message": null,
+      "sources_used": [
+        "Binance Spot 15m",
+        "TradingView 15m",
+        "CoinMarketCap",
+        "Moneycontrol",
+        "Binance Square Trends"
+      ],
+      "ai_models_used": [
+        "Quant-15m-Engine"
+      ],
+      "research_summary": "15m Support Reversal on Binance Spot | EMA20=60682.37 | RSI14=32.84 | TV 15m=Neutral | Vol=2.05x",
+      "idea_id": null,
+      "live_market_price": 59563.26,
+      "signal_status": "SL Hit",
+      "pnl_pct": -1.13
+    }
+  ],
+  "ideas": [
+    {
+      "id": 1,
+      "created_at": "2026-11-26T15:19:47.377629+00:00",
+      "source": "coinmarketcap",
+      "topic": "$BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)",
+      "coin_symbol": "BTC",
+      "notes": "CoinMarketCap trending search surge for Bitcoin ($BTC). Analyze 15m Spot structure & community momentum.",
+      "post_mode": "insight",
+      "source_url": "https://coinmarketcap.com/trending-cryptocurrencies/",
+      "priority": "normal",
+      "status": "queued",
+      "used_post_id": null
+    }
+  ],
+  "logs": [
+    {
+      "id": 29,
+      "timestamp": "2026-11-28T09:54:38.585483+00:00",
+      "level": "SUCCESS",
+      "category": "github_actions",
+      "message": "[DRY_RUN] Posted $ACE (spot_signal) \u2014 ID=preview"
+    },
+    {
+      "id": 28,
+      "timestamp": "2026-11-28T09:49:14.758315+00:00",
+      "level": "INFO",
+      "category": "server",
+      "message": "Dashboard started at http://127.0.0.1:5055"
+    },
+    {
+      "id": 27,
+      "timestamp": "2026-11-28T09:39:42.801064+00:00",
+      "level": "SUCCESS",
+      "category": "scheduler_15m",
+      "message": "[PUBLISHED] Posted $GUN (spot_signal) \u2014 ID=393083211334153"
+    },
+    {
+      "id": 26,
+      "timestamp": "2026-11-28T09:24:25.497794+00:00",
+      "level": "INFO",
+      "category": "server",
+      "message": "Dashboard started at http://127.0.0.1:5055"
+    },
+    {
+      "id": 25,
+      "timestamp": "2026-11-26T16:04:47.625184+00:00",
+      "level": "INFO",
+      "category": "server",
+      "message": "Dashboard started at http://127.0.0.1:5055"
+    },
+    {
+      "id": 24,
+      "timestamp": "2026-11-26T16:02:28.839772+00:00",
+      "level": "SUCCESS",
+      "category": "scheduler_15m",
+      "message": "[PUBLISHED] Posted $XRP (spot_signal) \u2014 ID=392469498415584"
+    },
+    {
+      "id": 23,
+      "timestamp": "2026-11-26T15:47:08.297036+00:00",
+      "level": "INFO",
+      "category": "server",
+      "message": "Dashboard started at http://127.0.0.1:5055"
+    },
+    {
+      "id": 22,
+      "timestamp": "2026-11-26T15:46:50.437642+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[DRY_RUN] Posted $POL (spot_signal) \u2014 ID=preview"
+    },
+    {
+      "id": 21,
+      "timestamp": "2026-11-26T15:46:43.857202+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[DRY_RUN] Posted $WIF (spot_signal) \u2014 ID=preview"
+    },
+    {
+      "id": 20,
+      "timestamp": "2026-11-26T15:46:37.648590+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[DRY_RUN] Posted $2Z (spot_signal) \u2014 ID=preview"
+    },
+    {
+      "id": 19,
+      "timestamp": "2026-11-26T15:40:19.716667+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[PUBLISHED] Posted $SEI (spot_signal) \u2014 ID=392464054387796"
+    },
+    {
+      "id": 18,
+      "timestamp": "2026-11-26T15:39:34.197507+00:00",
+      "level": "INFO",
+      "category": "server",
+      "message": "Dashboard started at http://127.0.0.1:5055"
+    },
+    {
+      "id": 17,
+      "timestamp": "2026-11-26T15:31:21.977422+00:00",
+      "level": "INFO",
+      "category": "settings",
+      "message": "Updated automation & AI settings."
+    },
+    {
+      "id": 16,
+      "timestamp": "2026-11-26T15:30:05.832791+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[DRY_RUN] Posted $ETH (spot_signal) \u2014 ID=preview"
+    },
+    {
+      "id": 15,
+      "timestamp": "2026-11-26T15:27:55.639098+00:00",
+      "level": "ERROR",
+      "category": "dashboard_manual",
+      "message": "Cycle failed: Binance API [220094]: Hashtag count exceeds the allowed limit"
+    },
+    {
+      "id": 14,
+      "timestamp": "2026-11-26T15:26:29.424410+00:00",
+      "level": "ERROR",
+      "category": "dashboard_manual",
+      "message": "Cycle failed: Binance API [220094]: Hashtag count exceeds the allowed limit"
+    },
+    {
+      "id": 13,
+      "timestamp": "2026-11-26T15:25:32.498083+00:00",
+      "level": "INFO",
+      "category": "control",
+      "message": "Automation STARTED (every 15 min, max 96/day)."
+    },
+    {
+      "id": 12,
+      "timestamp": "2026-11-26T15:22:26.444830+00:00",
+      "level": "INFO",
+      "category": "server",
+      "message": "Dashboard started at http://127.0.0.1:5055"
+    },
+    {
+      "id": 11,
+      "timestamp": "2026-11-26T15:22:14.427445+00:00",
+      "level": "INFO",
+      "category": "ideas",
+      "message": "Queued idea #2: SOL ecosystem spot accumulation"
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-11-26T15:22:10.721547+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[DRY_RUN] Posted $BTC (market_insight) \u2014 ID=preview"
+    },
+    {
+      "id": 9,
+      "timestamp": "2026-11-26T15:22:03.361361+00:00",
+      "level": "SUCCESS",
+      "category": "dashboard_manual",
+      "message": "[DRY_RUN] Posted $BTC (spot_signal) \u2014 ID=preview"
+    }
+  ]
+}

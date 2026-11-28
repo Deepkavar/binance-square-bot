@@ -46,8 +46,12 @@
       </div>
     </header>
 
-    <!-- Notification Banner -->
-    <div id="toastBanner" class="toast hidden"></div>
+    <!-- Persistent Error Banner & Live Status Toast -->
+    <div id="errorAlertBanner" class="toast err hidden" role="alert">
+      <span id="errorAlertText"></span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="dismissLastError()">Dismiss</button>
+    </div>
+    <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
 
     <!-- KPI Cards -->
     <section class="kpi-grid">
@@ -129,7 +133,10 @@
           <div class="spotlight-text-box">
             <div class="spotlight-badges" id="spotlightBadges"></div>
             <pre id="spotlightBody" class="post-pre"></pre>
-            <div class="spotlight-meta" id="spotlightMeta"></div>
+            <div class="spotlight-meta">
+              <span id="spotlightMeta"></span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="copyText(document.getElementById('spotlightBody').textContent, this)">Copy Post</button>
+            </div>
           </div>
           <div class="spotlight-chart-box">
             <img id="spotlightChart" src="" alt="15m Chart" onclick="openChartModal(this.src)" />
@@ -172,11 +179,11 @@
           <form id="ideaForm" onsubmit="submitIdea(event)" class="stack-form">
             <div class="form-row">
               <div class="field">
-                <label>Coin Tag (with $)</label>
+                <label for="ideaCoin">Coin Tag (with $)</label>
                 <input type="text" id="ideaCoin" placeholder="e.g. BTC, SOL, ETH" />
               </div>
               <div class="field">
-                <label>Post Mode</label>
+                <label for="ideaMode">Post Mode</label>
                 <select id="ideaMode">
                   <option value="auto">Auto (Smart Pick)</option>
                   <option value="spot_signal">Spot Buy/Sell Target Setup</option>
@@ -184,7 +191,7 @@
                 </select>
               </div>
               <div class="field">
-                <label>Priority</label>
+                <label for="ideaPriority">Priority</label>
                 <select id="ideaPriority">
                   <option value="high">High (Post Next)</option>
                   <option value="normal">Normal Queue</option>
@@ -192,15 +199,15 @@
               </div>
             </div>
             <div class="field">
-              <label>Idea / Topic Headline *</label>
+              <label for="ideaTopic">Idea / Topic Headline *</label>
               <input type="text" id="ideaTopic" required placeholder="e.g. Why $SOL 15m volume breakout looks strong for Spot accumulation today" />
             </div>
             <div class="field">
-              <label>Extra Notes / Angle (Optional)</label>
+              <label for="ideaNotes">Extra Notes / Angle (Optional)</label>
               <textarea id="ideaNotes" rows="3" placeholder="Mention specific catalysts, support zone, or creator angle you want highlighted..."></textarea>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-gold">+ Add Idea to Queue</button>
+              <button type="submit" id="ideaSubmitBtn" class="btn btn-gold">+ Add Idea to Queue</button>
             </div>
           </form>
 
@@ -273,30 +280,33 @@
           </div>
           <form id="settingsForm" onsubmit="saveSettings(event)" class="stack-form">
             <div class="field">
-              <label>Binance Square OpenAPI Key (Current: <span id="settingsMaskedKey">---</span>)</label>
-              <input type="password" id="cfgSquareKey" placeholder="Leave blank to keep existing key" />
+              <label for="cfgSquareKey">Binance Square OpenAPI Key (Current: <span id="settingsMaskedKey">---</span>)</label>
+              <div class="input-with-toggle">
+                <input type="password" id="cfgSquareKey" autocomplete="off" placeholder="Leave blank to keep existing key" />
+                <button type="button" class="pw-toggle" onclick="togglePasswordField('cfgSquareKey', this)">Show</button>
+              </div>
             </div>
             <div class="form-row">
               <div class="field">
-                <label>Interval (Minutes)</label>
+                <label for="cfgInterval">Interval (Minutes)</label>
                 <input type="number" id="cfgInterval" min="5" max="120" value="15" />
               </div>
               <div class="field">
-                <label>Daily Target Posts (Max 100)</label>
+                <label for="cfgDailyTarget">Daily Target Posts (Max 100)</label>
                 <input type="number" id="cfgDailyTarget" min="1" max="100" value="96" />
               </div>
               <div class="field">
-                <label>Spot Signal Ratio (%)</label>
+                <label for="cfgSpotRatio">Spot Signal Ratio (%)</label>
                 <input type="number" id="cfgSpotRatio" min="50" max="100" value="80" />
               </div>
             </div>
             <div class="form-row">
               <div class="field">
-                <label>Coin Cooldown (Posts)</label>
+                <label for="cfgCooldown">Coin Cooldown (Posts)</label>
                 <input type="number" id="cfgCooldown" min="0" max="150" value="80" />
               </div>
               <div class="field">
-                <label>AI Research Strategy</label>
+                <label for="cfgAiMode">AI Research Strategy</label>
                 <select id="cfgAiMode">
                   <option value="multi_model">Multi-Model Consensus (All Enabled)</option>
                   <option value="single_primary">Single Primary AI Model</option>

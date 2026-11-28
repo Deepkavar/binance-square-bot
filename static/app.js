@@ -1,6 +1,34 @@
 let statusData = null;
 let countdownTimer = null;
 let settingsLoadedOnce = false;
+let dismissedErrorText = "";
+
+function togglePasswordField(id, btn) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  btn.textContent = show ? "Hide" : "Show";
+}
+
+function dismissLastError() {
+  if (statusData && statusData.last_error) dismissedErrorText = statusData.last_error;
+  document.getElementById("errorAlertBanner").classList.add("hidden");
+}
+
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text || "");
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    }
+    showToast("Post text copied to clipboard.");
+  } catch {
+    showToast("Clipboard permission denied.", true);
+  }
+}
 
 function esc(str) {
   return String(str ?? "")
@@ -100,6 +128,14 @@ async function loadStatus() {
     ? `Last run: ${formatLocalTime(statusData.last_run_at)}`
     : "No runs yet";
 
+  const errBanner = document.getElementById("errorAlertBanner");
+  if (statusData.last_error && statusData.last_error !== dismissedErrorText) {
+    document.getElementById("errorAlertText").textContent = `Last cycle error: ${statusData.last_error}`;
+    errBanner.classList.remove("hidden");
+  } else if (!statusData.last_error) {
+    errBanner.classList.add("hidden");
+  }
+
   if (!settingsLoadedOnce) {
     populateSettingsForm(cfg);
     settingsLoadedOnce = true;
@@ -132,7 +168,10 @@ function populateSettingsForm(cfg) {
           </div>
         </div>
         <div class="form-row">
-          <input type="password" class="ai-key" placeholder="Enter ${esc(p.label)} API key (leave blank to keep)" />
+          <div class="input-with-toggle">
+            <input type="password" class="ai-key" autocomplete="off" placeholder="Enter ${esc(p.label)} API key (leave blank to keep)" />
+            <button type="button" class="pw-toggle" onclick="const i=this.previousElementSibling;const s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'Hide':'Show';">Show</button>
+          </div>
           <input type="text" class="ai-model" value="${esc(p.model)}" placeholder="Model name" />
         </div>
       </div>
@@ -143,20 +182,35 @@ function populateSettingsForm(cfg) {
 async function startAutomation() {
   const runNow = document.getElementById("postOnStartCheck").checked;
   if (runNow && !confirm("Start 15-minute automation AND publish 1 post live to Binance Square right now?")) return;
-  const res = await fetch("/api/automation/start", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ run_immediately: runNow }),
-  });
-  const data = await res.json();
-  showToast(data.ok ? "15-minute Binance Square automation STARTED!" : (data.error || "Failed to start"), !data.ok);
-  await Promise.all([loadStatus(), loadPosts(), loadLogs()]);
+  const btn = document.getElementById("startBtn");
+  btn.disabled = true;
+  const orig = btn.textContent;
+  btn.textContent = runNow ? "Starting & Posting..." : "Starting...";
+  try {
+    const res = await fetch("/api/automation/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ run_immediately: runNow }),
+    });
+    const data = await res.json();
+    showToast(data.ok ? "15-minute Binance Square automation STARTED!" : (data.error || "Failed to start"), !data.ok);
+    await Promise.all([loadStatus(), loadPosts(), loadLogs()]);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
 }
 
 async function stopAutomation() {
-  await fetch("/api/automation/stop", { method: "POST" });
-  showToast("Automation STOPPED. No scheduled posts will run until started again.");
-  await Promise.all([loadStatus(), loadLogs()]);
+  const btn = document.getElementById("stopBtn");
+  btn.disabled = true;
+  try {
+    await fetch("/api/automation/stop", { method: "POST" });
+    showToast("Automation STOPPED. No scheduled posts will run until started again.");
+    await Promise.all([loadStatus(), loadLogs()]);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 async function triggerPost(dryRun, extra = {}) {
@@ -273,6 +327,7 @@ async function loadPosts() {
             <pre class="post-pre" style="max-height:220px;">${esc(p.body_text)}</pre>
             <div class="post-links">
               ${sqLink}
+              <button type="button" class="btn btn-sm btn-outline" onclick="copyText(this.closest('.post-card').querySelector('.post-pre').textContent, this)">Copy</button>
               <span class="muted">• AI: ${esc((p.ai_models_used || []).join(", "))}</span>
             </div>
           </div>
@@ -285,26 +340,32 @@ async function loadPosts() {
 
 async function submitIdea(ev) {
   ev.preventDefault();
-  const payload = {
-    coin_symbol: document.getElementById("ideaCoin").value.trim(),
-    post_mode: document.getElementById("ideaMode").value,
-    priority: document.getElementById("ideaPriority").value,
-    topic: document.getElementById("ideaTopic").value.trim(),
-    notes: document.getElementById("ideaNotes").value.trim(),
-    source: "user",
-  };
-  const res = await fetch("/api/ideas", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = await res.json();
-  if (data.ok) {
-    document.getElementById("ideaForm").reset();
-    showToast("Idea added to queue! It will be used automatically or you can post it now.");
-    loadIdeas();
-  } else {
-    showToast(data.error || "Could not add idea", true);
+  const btn = document.getElementById("ideaSubmitBtn");
+  btn.disabled = true;
+  try {
+    const payload = {
+      coin_symbol: document.getElementById("ideaCoin").value.trim(),
+      post_mode: document.getElementById("ideaMode").value,
+      priority: document.getElementById("ideaPriority").value,
+      topic: document.getElementById("ideaTopic").value.trim(),
+      notes: document.getElementById("ideaNotes").value.trim(),
+      source: "user",
+    };
+    const res = await fetch("/api/ideas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      document.getElementById("ideaForm").reset();
+      showToast("Idea added to queue! It will be used automatically or you can post it now.");
+      loadIdeas();
+    } else {
+      showToast(data.error || "Could not add idea", true);
+    }
+  } finally {
+    btn.disabled = false;
   }
 }
 
@@ -517,6 +578,10 @@ function openChartModal(src) {
 function closeChartModal() {
   document.getElementById("chartModal").classList.add("hidden");
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeChartModal();
+});
 
 async function init() {
   await Promise.all([loadStatus(), loadPosts(), loadIdeas(), loadLogs()]);

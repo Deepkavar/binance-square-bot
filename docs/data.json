@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T05:33:34.444489+00:00",
+  "generated_at_utc": "2026-11-30T05:35:15.242062+00:00",
   "running": true,
   "last_run_at": "2026-11-30T05:32:29.699230+00:00",
   "last_error": "Binance API [20022]: Detected sensitive words (Sensitive words detected by Binance Square moderation.)",
@@ -14,9 +14,39 @@
     "insights_today": 0,
     "spot_ratio_pct": 100.0,
     "dry_runs_today": 0,
-    "failed_today": 3
+    "failed_today": 4
   },
   "posts": [
+    {
+      "id": 47,
+      "created_at": "2026-11-30T05:35:15.237694+00:00",
+      "date_utc": "2026-11-30",
+      "post_type": "user_idea",
+      "symbol": "BTC",
+      "pair": "",
+      "current_price": null,
+      "buy_low": null,
+      "buy_high": null,
+      "target_1": null,
+      "target_2": null,
+      "target_3": null,
+      "stop_loss": null,
+      "title": "Failed Post Attempt",
+      "body_text": "Error: Binance API [20022]: Detected sensitive words (Sensitive words detected by Binance Square moderation.)",
+      "chart_filename": null,
+      "uploaded_image_url": null,
+      "square_post_id": null,
+      "square_post_url": null,
+      "status": "failed",
+      "error_message": "Binance API [20022]: Detected sensitive words (Sensitive words detected by Binance Square moderation.)",
+      "sources_used": [],
+      "ai_models_used": [],
+      "research_summary": "Binance API [20022]: Detected sensitive words (Sensitive words detected by Binance Square moderation.)",
+      "idea_id": null,
+      "live_market_price": 60143.41,
+      "signal_status": "",
+      "pnl_pct": null
+    },
     {
       "id": 46,
       "created_at": "2026-11-30T05:33:34.411802+00:00",
@@ -81,9 +111,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.919 | RSI14=63.39 | TV 15m=Strong Buy | Vol=0.62x",
       "idea_id": null,
-      "live_market_price": 0.978,
-      "signal_status": "In Buy Zone",
-      "pnl_pct": 1.14
+      "live_market_price": 0.986,
+      "signal_status": "Running",
+      "pnl_pct": 1.96
     },
     {
       "id": 44,
@@ -179,7 +209,7 @@
       ],
       "research_summary": "Market Insight synthesized from coinmarketcap: $NIGHT (Midnight) trending #57 on CoinMarketCap (+12.85% 24h)",
       "idea_id": 10,
-      "live_market_price": 0.05269,
+      "live_market_price": 0.05271,
       "signal_status": "",
       "pnl_pct": null
     },
@@ -217,9 +247,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.288 | RSI14=64.79 | TV 15m=Strong Buy | Vol=0.24x",
       "idea_id": null,
-      "live_market_price": 0.2763,
+      "live_market_price": 0.2767,
       "signal_status": "SL Hit",
-      "pnl_pct": -5.0
+      "pnl_pct": -4.87
     },
     {
       "id": 40,
@@ -293,7 +323,7 @@
       ],
       "research_summary": "Market Insight synthesized from user: Will  bounces back?",
       "idea_id": 8,
-      "live_market_price": 1674.99,
+      "live_market_price": 1675.59,
       "signal_status": "",
       "pnl_pct": null
     },
@@ -369,7 +399,7 @@
       ],
       "research_summary": "Market Insight synthesized from user: What is the good time to buy ?",
       "idea_id": 7,
-      "live_market_price": 60119.55,
+      "live_market_price": 60143.41,
       "signal_status": "",
       "pnl_pct": null
     },
@@ -445,9 +475,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=4.56e-05 | RSI14=58.19 | TV 15m=Buy | Vol=2.2x",
       "idea_id": null,
-      "live_market_price": 4.544e-05,
+      "live_market_price": 4.54e-05,
       "signal_status": "Below Entry",
-      "pnl_pct": -0.71
+      "pnl_pct": -0.8
     },
     {
       "id": 34,
@@ -483,9 +513,9 @@
       ],
       "research_summary": "15m Consolidation Breakout on Binance Spot | EMA20=0.00306 | RSI14=50.97 | TV 15m=Neutral | Vol=0.25x",
       "idea_id": null,
-      "live_market_price": 0.00356,
+      "live_market_price": 0.00354,
       "signal_status": "TP1 Hit",
-      "pnl_pct": 15.58
+      "pnl_pct": 14.94
     },
     {
       "id": 33,
@@ -521,9 +551,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=91.4 | RSI14=50.38 | TV 15m=Neutral | Vol=0.3x",
       "idea_id": null,
-      "live_market_price": 94.62,
+      "live_market_price": 94.9,
       "signal_status": "TP3 Hit",
-      "pnl_pct": 3.62
+      "pnl_pct": 3.93
     },
     {
       "id": 32,
@@ -597,9 +627,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.04145 | RSI14=53.73 | TV 15m=Buy | Vol=5.91x",
       "idea_id": null,
-      "live_market_price": 0.0402,
+      "live_market_price": 0.04018,
       "signal_status": "SL Hit",
-      "pnl_pct": -3.11
+      "pnl_pct": -3.16
     },
     {
       "id": 30,
@@ -635,9 +665,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=1.92 | RSI14=57.76 | TV 15m=Neutral | Vol=0.71x",
       "idea_id": null,
-      "live_market_price": 2.13,
+      "live_market_price": 2.14,
       "signal_status": "TP3 Hit",
-      "pnl_pct": 10.65
+      "pnl_pct": 11.17
     },
     {
       "id": 29,
@@ -673,7 +703,7 @@
       ],
       "research_summary": "Market Insight synthesized from coinmarketcap: $ETH (Ethereum) trending #2 on CoinMarketCap (-4.34% 24h)",
       "idea_id": 4,
-      "live_market_price": 1674.99,
+      "live_market_price": 1675.59,
       "signal_status": "",
       "pnl_pct": null
     },
@@ -711,9 +741,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.05249 | RSI14=88.69 | TV 15m=Strong Buy | Vol=2.15x",
       "idea_id": null,
-      "live_market_price": 0.05269,
+      "live_market_price": 0.05271,
       "signal_status": "Below Entry",
-      "pnl_pct": -3.12
+      "pnl_pct": -3.08
     },
     {
       "id": 27,
@@ -787,9 +817,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=2.688 | RSI14=55.97 | TV 15m=Neutral | Vol=0.73x",
       "idea_id": null,
-      "live_market_price": 2.35,
+      "live_market_price": 2.351,
       "signal_status": "SL Hit",
-      "pnl_pct": -13.36
+      "pnl_pct": -13.33
     },
     {
       "id": 25,
@@ -825,9 +855,9 @@
       ],
       "research_summary": "15m Support Reversal on Binance Spot | EMA20=0.001027 | RSI14=44.96 | TV 15m=Sell | Vol=0.39x",
       "idea_id": null,
-      "live_market_price": 0.00089,
+      "live_market_price": 0.000891,
       "signal_status": "SL Hit",
-      "pnl_pct": -9.74
+      "pnl_pct": -9.63
     },
     {
       "id": 24,
@@ -863,9 +893,9 @@
       ],
       "research_summary": "15m Consolidation Breakout on Binance Spot | EMA20=0.05036 | RSI14=53.87 | TV 15m=Buy | Vol=0.6x",
       "idea_id": null,
-      "live_market_price": 0.0477,
+      "live_market_price": 0.04766,
       "signal_status": "SL Hit",
-      "pnl_pct": -5.56
+      "pnl_pct": -5.64
     },
     {
       "id": 23,
@@ -901,9 +931,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.02404 | RSI14=60.6 | TV 15m=Buy | Vol=0.48x",
       "idea_id": null,
-      "live_market_price": 0.02437,
+      "live_market_price": 0.02436,
       "signal_status": "In Buy Zone",
-      "pnl_pct": 0.33
+      "pnl_pct": 0.29
     },
     {
       "id": 22,
@@ -939,7 +969,7 @@
       ],
       "research_summary": "Market Insight synthesized from coinmarketcap: $BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)",
       "idea_id": 1,
-      "live_market_price": 60119.55,
+      "live_market_price": 60143.41,
       "signal_status": "",
       "pnl_pct": null
     },
@@ -1067,9 +1097,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.0872 | RSI14=62.3 | TV 15m=Strong Buy | Vol=1.46x",
       "idea_id": null,
-      "live_market_price": 0.0819,
+      "live_market_price": 0.0816,
       "signal_status": "SL Hit",
-      "pnl_pct": -12.45
+      "pnl_pct": -12.77
     },
     {
       "id": 17,
@@ -1105,9 +1135,9 @@
       ],
       "research_summary": "15m Consolidation Breakout on Binance Spot | EMA20=0.0269 | RSI14=56.35 | TV 15m=Buy | Vol=4.31x",
       "idea_id": null,
-      "live_market_price": 0.0293,
+      "live_market_price": 0.0295,
       "signal_status": "TP1 Hit",
-      "pnl_pct": 6.93
+      "pnl_pct": 7.66
     },
     {
       "id": 16,
@@ -1143,9 +1173,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.0239 | RSI14=62.44 | TV 15m=Strong Buy | Vol=0.5x",
       "idea_id": null,
-      "live_market_price": 0.02437,
+      "live_market_price": 0.02436,
       "signal_status": "In Buy Zone",
-      "pnl_pct": 0.54
+      "pnl_pct": 0.5
     },
     {
       "id": 15,
@@ -1181,9 +1211,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.02778 | RSI14=55.37 | TV 15m=Strong Buy | Vol=0.39x",
       "idea_id": null,
-      "live_market_price": 0.02727,
+      "live_market_price": 0.02731,
       "signal_status": "Below Entry",
-      "pnl_pct": -2.49
+      "pnl_pct": -2.34
     },
     {
       "id": 14,
@@ -1219,9 +1249,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.0815 | RSI14=58.25 | TV 15m=Strong Buy | Vol=0.85x",
       "idea_id": null,
-      "live_market_price": 0.0819,
+      "live_market_price": 0.0816,
       "signal_status": "Below Entry",
-      "pnl_pct": -2.38
+      "pnl_pct": -2.74
     },
     {
       "id": 13,
@@ -1257,9 +1287,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.001442 | RSI14=52.39 | TV 15m=Strong Buy | Vol=2.46x",
       "idea_id": null,
-      "live_market_price": 0.001416,
+      "live_market_price": 0.001417,
       "signal_status": "Below Entry",
-      "pnl_pct": -1.97
+      "pnl_pct": -1.9
     },
     {
       "id": 12,
@@ -1295,9 +1325,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.9493 | RSI14=50.17 | TV 15m=Buy | Vol=0.71x",
       "idea_id": null,
-      "live_market_price": 0.942,
+      "live_market_price": 0.9427,
       "signal_status": "Below Entry",
-      "pnl_pct": -0.69
+      "pnl_pct": -0.61
     },
     {
       "id": 11,
@@ -1333,9 +1363,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.07653 | RSI14=51.78 | TV 15m=Buy | Vol=1.88x",
       "idea_id": null,
-      "live_market_price": 0.07578,
+      "live_market_price": 0.07582,
       "signal_status": "Below Entry",
-      "pnl_pct": -0.91
+      "pnl_pct": -0.86
     },
     {
       "id": 10,
@@ -1409,9 +1439,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.01772 | RSI14=56.37 | TV 15m=Buy | Vol=1.03x",
       "idea_id": null,
-      "live_market_price": 0.01578,
+      "live_market_price": 0.01583,
       "signal_status": "SL Hit",
-      "pnl_pct": -11.62
+      "pnl_pct": -11.34
     },
     {
       "id": 8,
@@ -1447,9 +1477,9 @@
       ],
       "research_summary": "15m Bullish Momentum on Binance Spot | EMA20=0.03696 | RSI14=64.42 | TV 15m=Strong Buy | Vol=0.84x",
       "idea_id": null,
-      "live_market_price": 0.03675,
+      "live_market_price": 0.03674,
       "signal_status": "Below Entry",
-      "pnl_pct": -2.53
+      "pnl_pct": -2.56
     },
     {
       "id": 7,
@@ -1485,9 +1515,9 @@
       ],
       "research_summary": "15m Support Reversal on Binance Spot | EMA20=1697.88 | RSI14=33.95 | TV 15m=Neutral | Vol=2.61x",
       "idea_id": null,
-      "live_market_price": 1674.99,
+      "live_market_price": 1675.59,
       "signal_status": "Below Entry",
-      "pnl_pct": -0.51
+      "pnl_pct": -0.47
     },
     {
       "id": 6,
@@ -1523,7 +1553,7 @@
       ],
       "research_summary": "Market Insight synthesized from coinmarketcap: $BTC (Bitcoin) trending #1 on CoinMarketCap (+4.32% 24h)",
       "idea_id": 1,
-      "live_market_price": 60119.55,
+      "live_market_price": 60143.41,
       "signal_status": "",
       "pnl_pct": null
     },
@@ -1561,12 +1591,25 @@
       ],
       "research_summary": "15m Support Reversal on Binance Spot | EMA20=60682.37 | RSI14=32.84 | TV 15m=Neutral | Vol=2.05x",
       "idea_id": null,
-      "live_market_price": 60119.55,
+      "live_market_price": 60143.41,
       "signal_status": "Below Entry",
-      "pnl_pct": -0.21
+      "pnl_pct": -0.17
     }
   ],
   "ideas": [
+    {
+      "id": 12,
+      "created_at": "2026-11-30T05:34:46.368698+00:00",
+      "source": "user",
+      "topic": "Future Sell setup",
+      "coin_symbol": "",
+      "notes": "",
+      "post_mode": "auto",
+      "source_url": "",
+      "priority": "high",
+      "status": "queued",
+      "used_post_id": null
+    },
     {
       "id": 8,
       "created_at": "2026-11-28T18:40:31.801154+00:00",
@@ -1699,6 +1742,20 @@
     }
   ],
   "logs": [
+    {
+      "id": 67,
+      "timestamp": "2026-11-30T05:35:15.235656+00:00",
+      "level": "ERROR",
+      "category": "github_actions_click",
+      "message": "Cycle failed: Binance API [20022]: Detected sensitive words (Sensitive words detected by Binance Square moderation.)"
+    },
+    {
+      "id": 66,
+      "timestamp": "2026-11-30T05:34:46.373058+00:00",
+      "level": "INFO",
+      "category": "github_actions",
+      "message": "Queued idea #12: Future Sell setup"
+    },
     {
       "id": 65,
       "timestamp": "2026-11-30T05:33:34.365019+00:00",
@@ -1961,20 +2018,6 @@
     {
       "id": 28,
       "timestamp": "2026-11-28T09:49:14.758315+00:00",
-      "level": "INFO",
-      "category": "server",
-      "message": "Dashboard started at http://127.0.0.1:5055"
-    },
-    {
-      "id": 27,
-      "timestamp": "2026-11-28T09:39:42.801064+00:00",
-      "level": "SUCCESS",
-      "category": "scheduler_15m",
-      "message": "[PUBLISHED] Posted $GUN (spot_signal) \u2014 ID=393083211334153"
-    },
-    {
-      "id": 26,
-      "timestamp": "2026-11-28T09:24:25.497794+00:00",
       "level": "INFO",
       "category": "server",
       "message": "Dashboard started at http://127.0.0.1:5055"
